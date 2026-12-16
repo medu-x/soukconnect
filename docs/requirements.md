@@ -1,262 +1,262 @@
-# SoukConnect — Spécifications fonctionnelles générales (SFG)
+# SoukConnect — General Functional Requirements
 
-**Version 1.0** · 11 octobre 2026
+**Version 1.0** · October 11, 2026
 
-**ELAMLIH Mouaad** · Filière GCIAC
+**ELAMLIH Mouaad** · GCIAC program
 
 ## 1. Introduction
 
-SoukConnect est une plateforme de commerce en ligne destinée au marché marocain.
-Les product managers y présentent leurs produits et gèrent leurs stocks et leurs commandes.
-Les clients peuvent parcourir le catalogue, passer commande et suivre la livraison.
+SoukConnect is an e-commerce platform for the Moroccan market. Product managers
+showcase their products and manage inventory and orders. Customers browse the
+catalog, place orders, and track deliveries.
 
-Ce document définit le périmètre fonctionnel, les responsabilités des acteurs, les cas
-d’utilisation, les règles de gestion et les critères d’acceptation de la plateforme.
+This document defines the platform’s functional scope, actor responsibilities,
+use cases, business rules, and acceptance criteria.
 
-## 2. Périmètre fonctionnel
+## 2. Functional scope
 
-La première version de SoukConnect est une application web. Les fonctionnalités sont
-classées selon la méthode MoSCoW. Chaque identifiant permet de retrouver l’exigence
-correspondante lors de la validation.
+The first release of SoukConnect is a web application. The requirements below
+follow the MoSCoW prioritization method. Each requirement has a unique ID for
+use during validation.
 
-### 2.1. Must — Fonctionnalités indispensables à la première version
+### 2.1. Must have — Essential for the first release
 
-| ID | Fonctionnalité | Exigence |
+| ID | Feature | Requirement |
 | --- | --- | --- |
-| M-01 | Comptes et accès | Les utilisateurs peuvent s’inscrire et se connecter. Les droits d’accès dépendent du rôle de chaque utilisateur (client, product manager, agent de support ou administrateur). |
-| M-02 | Gestion des produits | Le product manager peut ajouter, modifier ou retirer ses produits et gérer leurs photos, leurs descriptions et leurs prix. |
-| M-03 | Catalogue | Le client peut parcourir le catalogue et consulter les fiches des produits. |
-| M-04 | Recherche | Le client peut rechercher des produits par mots-clés. |
-| M-05 | Filtres | Le client peut filtrer les produits par catégorie, par prix et selon les caractéristiques propres à chaque catégorie, comme la couleur ou la matière. |
-| M-06 | Panier | Le client peut ajouter ou retirer des articles, modifier les quantités et consulter le total. |
-| M-07 | Commande | Le client renseigne les informations de livraison, choisit entre le paiement à la livraison (COD) et le paiement en ligne, puis confirme sa commande. |
-| M-08 | Stocks | Le product manager peut mettre à jour les quantités disponibles. Le système bloque toute commande qui dépasse le stock disponible. |
-| M-09 | Gestion des commandes | Le product manager peut consulter et traiter les commandes qui le concernent. |
-| M-10 | Suivi et réception | Le client peut suivre sa commande jusqu’à la livraison et confirmer sa réception. |
-| M-11 | Support et remboursement | Le client peut contacter un agent, signaler un problème et demander un remboursement dans les conditions prévues par la règle RG-10. |
-| M-12 | Administration | L’administrateur gère la plateforme et résout les problèmes techniques. Les agents de support traitent les problèmes des clients. |
+| M-01 | Accounts and access | Users can register and sign in. Each user’s role (customer, product manager, support agent, or administrator) determines their access rights. |
+| M-02 | Product management | Product managers can add, edit, and remove their products and manage product photos, descriptions, and prices. |
+| M-03 | Catalog | Customers can browse the catalog and view product details. |
+| M-04 | Search | Customers can search for products by keyword. |
+| M-05 | Filters | Customers can filter products by category, price, and attributes specific to each category, such as color or material. |
+| M-06 | Shopping cart | Customers can add or remove items, change quantities, and view the cart total. |
+| M-07 | Checkout | Customers enter delivery details, choose between cash on delivery (COD) and online payment, and confirm their order. |
+| M-08 | Inventory | Product managers can update stock levels. The system blocks orders that exceed available stock. |
+| M-09 | Order management | Product managers can view and process orders for their products. |
+| M-10 | Order tracking and receipt | Customers can track their orders through delivery and confirm receipt. |
+| M-11 | Support and refunds | Customers can contact a support agent, report a problem, and request a refund under the conditions in RG-10. |
+| M-12 | Administration | Administrators manage the platform and resolve technical issues. Support agents handle customer issues. |
 
-### 2.2. Should — Fonctionnalités importantes pouvant être reportées
+### 2.2. Should have — Important features that can wait until a later release
 
-| ID | Fonctionnalité | Exigence |
+| ID | Feature | Requirement |
 | --- | --- | --- |
-| S-01 | Notifications | Informer le client de chaque changement de statut de sa commande. |
-| S-02 | Alertes de stock | Avertir le product manager lorsqu’un produit est épuisé. |
-| S-03 | Offres limitées | Permettre au product manager de définir une période de validité pour ses promotions. |
-| S-04 | Assistant intelligent | Répondre aux questions du client sur les produits et l’aider à trouver un article. |
-| S-05 | Historique des commandes | Permettre au client de consulter ses commandes précédentes. |
-| S-06 | Recherche par image | Retrouver des produits similaires à celui qui figure sur une photo fournie par le client. |
-| S-07 | Filtres intelligents | Proposer des filtres adaptés à la demande du client. |
-| S-08 | Boutique personnalisée | Adapter les produits présentés au client connecté via Google en fonction de son historique d’achats sur SoukConnect. |
+| S-01 | Notifications | Notify customers whenever their order status changes. |
+| S-02 | Stock alerts | Notify product managers when one of their products goes out of stock. |
+| S-03 | Limited-time offers | Let product managers set the start and end dates of their promotions. |
+| S-04 | AI assistant | Answer customers’ questions about products and help them find items. |
+| S-05 | Order history | Let customers view their past orders. |
+| S-06 | Image search | Find products similar to the one shown in a photo supplied by the customer. |
+| S-07 | Smart filters | Suggest filters based on the customer’s request. |
+| S-08 | Personalized storefront | For customers who sign in with Google, tailor the products shown to their purchase history on SoukConnect. |
 
-### 2.3. Could — Fonctionnalités optionnelles
+### 2.3. Could have — Optional features
 
-#### Options à réaliser si le temps le permet
+#### Features to implement if time permits
 
-| ID | Fonctionnalité | Exigence |
+| ID | Feature | Requirement |
 | --- | --- | --- |
-| C-01 | Recommandations | Suggérer des produits en fonction des préférences du client. |
-| C-02 | Aide à la rédaction | Générer une description de produit à partir d’une photo et la soumettre au product manager pour vérification. |
-| C-03 | Assistant d’achat | Suggérer des produits à partir d’une demande, par exemple les ingrédients d’un gâteau, puis les ajouter au panier après confirmation du client. |
-| C-04 | Application mobile native | Proposer une application mobile native en complément de l’application web. |
-| C-05 | Vente à l’international | Permettre la vente et la livraison à l’international. |
-| C-06 | Flotte de livraison | Gérer une flotte de livraison propre à SoukConnect. |
-| C-07 | Achats et paiements autonomes | Permettre à l’intelligence artificielle (IA) d’effectuer des achats ou des paiements sans confirmation du client. |
+| C-01 | Recommendations | Suggest products based on the customer’s preferences. |
+| C-02 | Product description assistance | Generate a draft product description from a photo and submit it to the product manager for review. |
+| C-03 | Shopping assistant | Suggest products in response to a request, such as a list of ingredients for a cake. Add the suggested items to the cart only after the customer confirms. |
+| C-04 | Native mobile app | Offer a native mobile app alongside the web application. |
+| C-05 | International sales | Support international sales and delivery. |
+| C-06 | Delivery fleet | Manage SoukConnect’s own delivery fleet. |
+| C-07 | Autonomous purchases and payments | Allow AI to make purchases or payments without customer confirmation. |
 
-#### Fonctionnalités complémentaires retenues
+#### Additional features selected for consideration
 
-| ID | Fonctionnalité | Exigence |
+| ID | Feature | Requirement |
 | --- | --- | --- |
-| C-08 | Achats groupés | Regrouper les livraisons de commandes d’une même zone pour réduire les frais, selon les conditions du partenaire de livraison. |
-| C-09 | Comparateur de produits | Permettre au client de comparer des produits avec l’aide de l’assistant intelligent. |
-| C-10 | Listes partagées | Permettre à plusieurs personnes de contribuer à un panier commun, notamment pour préparer un événement. |
-| C-11 | Commandes récurrentes | Programmer des commandes hebdomadaires ou mensuelles. Chaque commande doit être payée à l’avance. Le paiement à la livraison est exclu. |
-| C-12 | Prévision des stocks | Aider le product manager à anticiper ses besoins de réapprovisionnement grâce à l’assistant intelligent. |
-| C-13 | Vente en direct | Présenter des produits en direct, proposer des promotions et permettre aux clients de commander pendant la présentation. |
-| C-14 | Connexion à un chatbot externe | Connecter SoukConnect au chatbot choisi par le client, sous réserve de compatibilité et des autorisations nécessaires. |
-| C-15 | Conversation audio | Permettre au client d’échanger oralement avec l’assistant intelligent. |
-| C-16 | Essayage virtuel | Montrer au client un aperçu du rendu d’un article à partir des photos qu’il fournit. |
+| C-08 | Group purchases | Combine deliveries for orders in the same area to reduce fees, subject to the delivery partner’s terms. |
+| C-09 | Product comparison | Let customers compare products with the help of the AI assistant. |
+| C-10 | Shared lists | Let multiple people contribute to a shared cart, for example when planning an event. |
+| C-11 | Recurring orders | Let customers schedule weekly or monthly orders. Each order requires advance payment. Cash on delivery is unavailable for recurring orders. |
+| C-12 | Inventory forecasting | Use the AI assistant to help product managers anticipate restocking needs. |
+| C-13 | Live shopping | Showcase products and promotions during a live presentation and let customers place orders while watching. |
+| C-14 | External chatbot integration | Connect SoukConnect to the customer’s preferred chatbot if it supports the integration and the necessary permissions have been granted. |
+| C-15 | Voice conversations | Let customers talk to the AI assistant by voice. |
+| C-16 | Virtual try-on | Use photos supplied by customers to preview how an item would look on them. |
 
-### 2.4. Won’t — Exclusions de la première version
+### 2.4. Won’t have — Exclusions from the first release
 
-Aucune exclusion supplémentaire n’est définie à ce stade. Les priorités Must, Should
-et Could déterminent l’ordre de réalisation.
+There are no additional exclusions at this stage. The Must, Should, and Could
+priorities determine the order of implementation.
 
-## 3. Glossaire et cadre de fonctionnement
+## 3. Glossary and operating conditions
 
-### 3.1. Glossaire
+### 3.1. Glossary
 
-| Terme | Définition |
+| Term | Definition |
 | --- | --- |
-| Product manager | Personne responsable de ses produits, de leurs stocks et des commandes associées. |
-| Client | Personne qui consulte le catalogue et passe commande. |
-| SKU | Code unique qui identifie une variante de produit, par exemple un vêtement dans une taille et une couleur données. |
-| Panier | Liste des articles sélectionnés avant la confirmation d’une commande. |
-| Commande | Achat confirmé auquel sont associés une référence, un montant et un statut. |
-| COD | Paiement à la livraison (*Cash on Delivery*). |
-| Back office | Espace de gestion de la plateforme réservé aux utilisateurs autorisés. |
-| Remboursement | Restitution totale ou partielle d’un montant déjà payé, après validation de la demande. |
+| Product manager | A person responsible for their products, inventory, and related orders. |
+| Customer | A person who browses the catalog and places orders. |
+| SKU | A stock keeping unit, a unique code for a product variant, such as a garment in a particular size and color. |
+| Shopping cart | The list of items a customer selects before confirming an order. |
+| Order | A confirmed purchase with a reference number, amount, and status. |
+| COD | Cash on delivery. The customer pays when the order arrives. |
+| Back office | The area of the platform where authorized users manage operations. |
+| Refund | The return of all or part of a payment after approval of a refund request. |
 
-### 3.2. Dispositions confirmées
+### 3.2. Confirmed operating conditions
 
-- Le client doit disposer d’un compte pour passer commande.
-- Un partenaire externe assure la livraison et met à jour les statuts de livraison.
-- Un prestataire externe traite les paiements en ligne.
+- Customers must have an account to place an order.
+- An external delivery partner delivers orders and updates delivery statuses.
+- An external payment provider processes online payments.
 
-### 3.3. Remboursement en cas de non-réception
+### 3.3. Refunds for items not received
 
-Le client peut demander un remboursement si les trois conditions suivantes sont réunies.
+A customer can request a refund when all three conditions are met.
 
-- Le client a déjà versé un montant pour la commande.
-- Le client n’a pas reçu le produit.
-- Le partenaire de livraison confirme la non-réception.
+- The customer has already paid some or all of the order amount.
+- The customer has not received the product.
+- The delivery partner confirms that the customer did not receive the product.
 
-Les responsabilités liées à la validation et à l’exécution du remboursement restent
-à préciser (section 8.2).
+Responsibility for approving requests and issuing refunds remains undecided
+(see section 8.2).
 
-## 4. Acteurs et diagramme de cas d’utilisation
+## 4. Actors and use case diagram
 
-### 4.1. Acteurs et responsabilités
+### 4.1. Actors and responsibilities
 
-| Acteur | Responsabilités |
+| Actor | Responsibilities |
 | --- | --- |
-| Client | Consulte les produits, passe commande, suit la livraison, confirme la réception et contacte le support si nécessaire. |
-| Product manager | Gère ses produits et ses stocks, traite les commandes qui le concernent et remet les produits préparés au partenaire de livraison. |
-| Agent de support | Examine les problèmes signalés par les clients et les accompagne dans leur résolution. |
-| Administrateur | Administre la plateforme, gère les accès et résout les problèmes techniques. |
-| Partenaire de livraison | Prend en charge les produits, met à jour les statuts de livraison et confirme les cas de non-réception. |
-| Banque ou prestataire de paiement | Traite les paiements en ligne et transmet le résultat des transactions à SoukConnect. |
+| Customer | Browses products, places orders, tracks deliveries, confirms receipt, and contacts support when needed. |
+| Product manager | Manages products and inventory, processes orders for their products, and hands prepared orders to the delivery partner. |
+| Support agent | Investigates reported issues and helps customers resolve them. |
+| Administrator | Manages the platform and access rights and resolves technical issues. |
+| Delivery partner | Collects prepared orders, updates delivery statuses, and confirms when a customer has not received a product. |
+| Bank or payment provider | Processes online payments and reports transaction results to SoukConnect. |
 
-### 4.2. Diagramme UML
+### 4.2. UML diagram
 
-Le diagramme de cas d’utilisation ne figure pas dans cette version du document.
-La section 5 décrit les cas d’utilisation et leurs relations.
+This version of the document does not include the UML use case diagram.
+Section 5 describes the use cases and their relationships.
 
-## 5. Cas d’utilisation
+## 5. Use cases
 
-Les tableaux ci-dessous décrivent les cas d’utilisation du diagramme. La section 2
-présente également les fonctionnalités complémentaires.
+The tables below describe the use cases represented in the diagram. Section 2
+also covers additional features.
 
-### 5.1. Compte, panier et commande
+### 5.1. Account, shopping cart, and checkout
 
-| ID | Cas d’utilisation | Acteur ou système | Description |
+| ID | Use case | Actor or system | Description |
 | --- | --- | --- | --- |
-| UC-01 | S’inscrire | Client | Créer un compte en fournissant les informations requises. |
-| UC-02 | Se connecter | Client | Accéder à son compte avec des identifiants valides. |
-| UC-03 | Consulter le catalogue | Client | Parcourir les produits et consulter leurs fiches. |
-| UC-04 | Ajouter un article au panier | Client | Sélectionner un article et une quantité disponible. |
-| UC-05 | Vérifier le stock | Système | Contrôler la disponibilité de la quantité demandée lors de l’ajout au panier. |
-| UC-06 | Signaler un stock insuffisant | Système | Informer le client si la quantité demandée dépasse le stock disponible. |
-| UC-07 | Retirer un article du panier | Client | Retirer un article du panier. Le système recalcule le total. |
-| UC-08 | Confirmer la commande | Client | Valider le contenu du panier, les informations de livraison et le mode de paiement. |
-| UC-09 | Renseigner les informations de livraison | Client | Fournir les informations nécessaires à la livraison. |
-| UC-10 | Choisir le mode de paiement | Client | Choisir entre le paiement à la livraison et le paiement en ligne. |
-| UC-11 | Traiter le paiement en ligne | Client et prestataire de paiement | Le client lance le paiement. Le prestataire traite la transaction et transmet le résultat à SoukConnect. |
+| UC-01 | Register | Customer | Create an account by providing the required information. |
+| UC-02 | Sign in | Customer | Access the account with valid credentials. |
+| UC-03 | Browse the catalog | Customer | Browse products and view product details. |
+| UC-04 | Add an item to the cart | Customer | Select an item and a quantity available in stock. |
+| UC-05 | Check stock | System | Check whether the requested quantity is available when the customer adds an item to the cart. |
+| UC-06 | Report insufficient stock | System | Notify the customer if the requested quantity exceeds available stock. |
+| UC-07 | Remove an item from the cart | Customer | Remove an item from the cart. The system recalculates the total. |
+| UC-08 | Confirm the order | Customer | Confirm the cart contents, delivery details, and payment method. |
+| UC-09 | Enter delivery details | Customer | Provide the information required for delivery. |
+| UC-10 | Choose a payment method | Customer | Choose between cash on delivery and online payment. |
+| UC-11 | Process an online payment | Customer and payment provider | The customer initiates the payment. The provider processes the transaction and reports the result to SoukConnect. |
 
-**Relations entre les cas d’utilisation**
+**Relationships between use cases**
 
-- L’ajout au panier (UC-04) inclut la vérification du stock (UC-05). Le système
-  signale un stock insuffisant (UC-06) uniquement si la quantité demandée est indisponible.
-- La confirmation de commande (UC-08) inclut la saisie des informations de livraison
-  (UC-09) et le choix du mode de paiement (UC-10). Le traitement du paiement en ligne
-  (UC-11) intervient uniquement si le client choisit ce mode de paiement.
+- Adding an item to the cart (UC-04) includes a stock check (UC-05). The system
+  reports insufficient stock (UC-06) only if the requested quantity is unavailable.
+- Confirming an order (UC-08) includes entering delivery details (UC-09) and
+  choosing a payment method (UC-10). Online payment processing (UC-11) applies
+  only when the customer selects that method.
 
-### 5.2. Back office et livraison
+### 5.2. Back office and delivery
 
-| ID | Cas d’utilisation | Acteurs | Description |
+| ID | Use case | Actors | Description |
 | --- | --- | --- | --- |
-| UC-12 | Se connecter au back office | Product manager ou administrateur | Accéder à l’espace de gestion selon les droits associés à son rôle. |
-| UC-13 | Consulter les stocks | Product manager | Consulter les quantités disponibles pour ses produits. |
-| UC-14 | Modifier les stocks | Product manager | Mettre à jour les quantités disponibles. |
-| UC-15 | Gérer les produits | Product manager | Ajouter, modifier ou retirer ses produits. |
-| UC-16 | Remettre les produits au partenaire de livraison | Product manager et partenaire de livraison | Le product manager remet la commande préparée au partenaire de livraison. |
-| UC-17 | Administrer le back office | Administrateur | Gérer les activités de la plateforme et les droits d’accès. |
-| UC-18 | Accéder à la base de données | Administrateur | Consulter les données nécessaires à l’administration dans les limites de ses droits. |
-| UC-19 | Traiter un problème technique | Administrateur | Analyser et résoudre un dysfonctionnement technique. |
-| UC-20 | Mettre à jour les statuts de livraison | Partenaire de livraison | Actualiser le statut de la livraison à mesure qu’elle progresse. |
-| UC-21 | Confirmer la non-réception | Partenaire de livraison | Confirmer que le client n’a pas reçu le produit. |
+| UC-12 | Sign in to the back office | Product manager or administrator | Access the management tools available to the user’s role. |
+| UC-13 | View inventory | Product manager | Check stock levels for their products. |
+| UC-14 | Update inventory | Product manager | Update the quantities available for sale. |
+| UC-15 | Manage products | Product manager | Add, edit, or remove their products. |
+| UC-16 | Hand over an order for delivery | Product manager and delivery partner | The product manager hands the prepared order to the delivery partner. |
+| UC-17 | Manage the back office | Administrator | Manage platform operations and access rights. |
+| UC-18 | Access the database | Administrator | View the data needed to administer the platform, subject to the administrator’s access rights. |
+| UC-19 | Resolve a technical issue | Administrator | Investigate and resolve a technical problem. |
+| UC-20 | Update delivery status | Delivery partner | Update the status as the delivery progresses. |
+| UC-21 | Confirm non-receipt | Delivery partner | Confirm that the customer did not receive the product. |
 
-L’administration du back office (UC-17) inclut l’accès aux données nécessaires (UC-18).
+Managing the back office (UC-17) includes accessing the necessary data (UC-18).
 
-### 5.3. Suivi, réception et support
+### 5.3. Order tracking, receipt, and support
 
-| ID | Cas d’utilisation | Acteurs | Description |
+| ID | Use case | Actors | Description |
 | --- | --- | --- | --- |
-| UC-22 | Suivre la commande | Client | Consulter l’avancement de sa commande jusqu’à la livraison. |
-| UC-23 | Confirmer la réception | Client | Confirmer avoir reçu le produit. |
-| UC-24 | Demander un remboursement | Client | Demander le remboursement d’un montant déjà payé lorsque le partenaire de livraison confirme la non-réception du produit. |
-| UC-25 | Contacter le support | Client et agent de support | Échanger au sujet d’un problème rencontré par le client. |
-| UC-26 | Traiter un problème client | Agent de support | Examiner le problème signalé et accompagner le client dans sa résolution. |
+| UC-22 | Track an order | Customer | Check the order’s progress through delivery. |
+| UC-23 | Confirm receipt | Customer | Confirm that the product has arrived. |
+| UC-24 | Request a refund | Customer | Request a refund of an amount already paid once the delivery partner confirms non-receipt. |
+| UC-25 | Contact support | Customer and support agent | Discuss a problem the customer has encountered. |
+| UC-26 | Handle a customer issue | Support agent | Investigate the reported issue and help the customer resolve it. |
 
-## 6. Règles de gestion
+## 6. Business rules
 
-### 6.1. Comptes et droits d’accès
+### 6.1. Accounts and access rights
 
-- **RG-01** — Le client doit disposer d’un compte pour commander. Il ne peut accéder
-  qu’à ses propres données et commandes.
-- **RG-02** — Le rôle de chaque utilisateur détermine les données auxquelles il peut
-  accéder et les actions qu’il peut effectuer.
+- **RG-01** — Customers must have an account to place an order. They can access
+  only their own data and orders.
+- **RG-02** — Each user’s role determines which data they can access and which
+  actions they can perform.
 
-### 6.2. Panier, stock et commande
+### 6.2. Shopping cart, inventory, and checkout
 
-- **RG-03** — La quantité commandée doit être strictement positive et ne peut pas
-  dépasser le stock disponible. Le système vérifie le stock avant la confirmation de la commande.
-- **RG-04** — Le système recalcule le total du panier après chaque ajout, retrait
-  ou modification de quantité.
-- **RG-05** — Pour confirmer une commande, le client doit avoir un panier non vide,
-  fournir des informations de livraison valides et choisir un mode de paiement.
+- **RG-03** — The quantity ordered must be greater than zero and cannot exceed
+  available stock. The system checks stock before order confirmation.
+- **RG-04** — The system recalculates the cart total whenever a customer adds
+  or removes an item or changes a quantity.
+- **RG-05** — To confirm an order, the customer must have at least one item
+  in the cart, provide valid delivery details, and select a payment method.
 
-### 6.3. Paiement
+### 6.3. Payment
 
-- **RG-06** — Le système considère un paiement en ligne comme réussi uniquement
-  après confirmation du prestataire de paiement.
-- **RG-07** — Si le client choisit le COD, il paie sa commande à la livraison.
+- **RG-06** — The system marks an online payment as successful only after
+  the payment provider confirms it.
+- **RG-07** — Customers who choose COD pay when the order arrives.
 
-### 6.4. Livraison, remboursement et support
+### 6.4. Delivery, refunds, and support
 
-- **RG-08** — Le product manager remet les produits préparés au partenaire de
-  livraison. Ce dernier met à jour les statuts de livraison.
-- **RG-09** — Le client ne peut confirmer la réception qu’après avoir reçu le produit.
-- **RG-10** — Le remboursement ne peut porter que sur un montant déjà payé.
-  Le partenaire de livraison doit avoir confirmé la non-réception du produit.
-- **RG-11** — L’agent de support traite les problèmes des clients. L’administrateur
-  traite les problèmes techniques.
+- **RG-08** — The product manager hands the prepared order to the delivery
+  partner, who updates the delivery status.
+- **RG-09** — Customers can confirm receipt only after receiving the product.
+- **RG-10** — A refund can cover only an amount already paid. The delivery
+  partner must have confirmed that the customer did not receive the product.
+- **RG-11** — Support agents handle customer issues. Administrators handle
+  technical issues.
 
-## 7. Données et conformité réglementaire
+## 7. Data and regulatory compliance
 
-SoukConnect doit respecter la réglementation marocaine applicable, notamment
-la loi n° 09-08 relative au traitement des données à caractère personnel [2]
-et les dispositions applicables de la loi n° 05-20 relative à la cybersécurité [1].
+SoukConnect must comply with applicable Moroccan regulations, including
+Law No. 09-08 on the processing of personal data [2] and the applicable
+provisions of Law No. 05-20 on cybersecurity [1].
 
-Pour chaque traitement, il faut préciser les données collectées, les finalités du
-traitement, les destinataires des données et les durées de conservation. Cette analyse
-doit couvrir notamment les traitements liés au compte Google, à l’historique d’achats,
-aux photos et aux échanges avec les assistants.
+For each processing activity, document what data is collected, why it is
+processed, who receives it, and how long it is retained. This review must cover
+data processing related to Google accounts, purchase history, photos, and
+interactions with assistants.
 
-## 8. Critères d’acceptation et points à valider
+## 8. Acceptance criteria and open decisions
 
-### 8.1. Critères d’acceptation
+### 8.1. Acceptance criteria
 
-Une fonctionnalité est acceptée uniquement si elle remplit les quatre conditions suivantes.
+A feature can be accepted only when it meets all four conditions.
 
-- Elle respecte les spécifications et les règles de gestion.
-- Elle satisfait aux normes et aux exigences réglementaires applicables.
-- Tous les tests prévus par la procédure de validation ont été exécutés avec succès.
-- Les résultats sont documentés et approuvés par le responsable de la validation.
+- It meets the specifications and follows the business rules.
+- It complies with applicable standards and regulatory requirements.
+- All tests in the validation procedure have been run and have passed.
+- The results have been documented and approved by the person responsible for validation.
 
-Toute fonctionnalité non conforme doit être corrigée puis testée à nouveau avant
-son acceptation.
+Any feature that fails to meet these criteria must be corrected and retested
+before acceptance.
 
-### 8.2. Points à valider
+### 8.2. Open decisions
 
-| Sujet | Décision attendue |
+| Topic | Decision needed |
 | --- | --- |
-| Remboursements (RG-10) | Déterminer qui valide les demandes et qui exécute les remboursements. |
-| Chatbots externes (C-14) | Préciser lors de la conception les services compatibles et les fonctions accessibles pour chacun. ChatGPT et Claude figurent parmi les pistes envisagées [3, 4]. |
+| Refunds (RG-10) | Determine who approves refund requests and who issues refunds. |
+| External chatbots (C-14) | During design, identify compatible services and the features available through each one. ChatGPT and Claude are under consideration [3, 4]. |
 
-## Références
+## References
 
-- [1] Loi n° 05-20 relative à la cybersécurité, publiée au Bulletin officiel.
-- [2] CNDP — Lignes directrices relatives à la conformité des sites web à la loi n° 09-08.
-- [3] OpenAI — Connexion d’un serveur MCP à ChatGPT.
-- [4] Claude — Connecteurs personnalisés utilisant MCP.
+- [1] Law No. 05-20 on cybersecurity, published in Morocco’s Official Gazette.
+- [2] CNDP — Guidelines for website compliance with Law No. 09-08.
+- [3] OpenAI — Connecting an MCP server to ChatGPT.
+- [4] Claude — Custom connectors using MCP.
